@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes stampInk {
+  0% {
+    transform: scale(1.6) rotate(-12deg);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  50% {
+    transform: scale(0.92) rotate(3deg);
+    opacity: 0.85;
+    filter: blur(0);
+  }
+  75% {
+    transform: scale(1.05) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes inkBlot {
+  0% { transform: scale(0); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.stamp-ink {
+  animation: inkBlot 0.4s ease-out forwards;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+}
+
+/* Passport page lines */
+.passport-lines::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138,122,98,0.2), transparent);
+  margin: 8px 0;
+}
+
+/* Print styles */
+@media print {
+  header, .no-print { display: none !important; }
+  body { background: white; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8b898; border-radius: 2px; }
